@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B2345;
+  --color-navy-deep: #071832;
+  --color-navy-light: #133463;
+  --color-healthcare: #087FC4;
+  --color-healthcare-dark: #06659D;
+  --color-ice: #EAF5FC;
+  --color-ice-soft: #F4F9FD;
+  --color-ink: #172B4D;
+  --color-slate-muted: #64748B;
+  --color-border-subtle: #E2E8F0;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Precision architectural grid pattern for medical-tech accents */
+.bg-medical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-medical-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 35, 69, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 35, 69, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #087FC4;
+  outline-offset: 2px;
+}
