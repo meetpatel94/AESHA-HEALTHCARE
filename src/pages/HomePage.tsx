@@ -21,6 +21,7 @@ import {
 import { PRODUCTS } from '../data/products';
 import { SERVICES } from '../data/services';
 import { ProductCard } from '../components/ProductCard';
+import { DirectorProfile } from '../components/DirectorProfile';
 import {
   PageTransition,
   Reveal,
@@ -394,6 +395,11 @@ export const HomePage: React.FC = () => {
           </StaggerContainer>
         </div>
       </section>
+
+      {/* =================================================================
+          2B. MEET OUR LEADERSHIP — DIRECTOR PROFILE
+      ================================================================== */}
+      <DirectorProfile />
 
       {/* =================================================================
           3. PRODUCT SHOWCASE (ALL 6 PRODUCTS IN 2 CATEGORIES)

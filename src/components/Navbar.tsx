@@ -9,11 +9,14 @@ import {
   Phone,
   Layers,
   Printer,
+  LogIn,
+  LayoutDashboard,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { PRODUCTS } from '../data/products';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useEnquiryModal } from '../context/EnquiryModalContext';
+import { useAuth } from '../context/AuthContext';
 import { EASE_PREMIUM } from './MotionPrimitives';
 
 const HERO_DARK_ROUTES = ['/', '/products', '/services', '/about', '/contact'];
@@ -27,6 +30,10 @@ export const Navbar: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { openEnquiryModal } = useEnquiryModal();
+  const { isAuthenticated, user } = useAuth();
+
+  const dashboardHref = user?.role === 'admin' ? '/admin/dashboard' : '/user/dashboard';
+  const dashboardLabel = user?.role === 'admin' ? 'Admin Dashboard' : 'My Dashboard';
 
   const hasDarkHero = HERO_DARK_ROUTES.includes(location.pathname);
   const useSolidNavbar = isScrolled || !hasDarkHero || mobileMenuOpen;
@@ -99,8 +106,11 @@ export const Navbar: React.FC = () => {
     }`;
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+    <motion.header
+      initial={{ opacity: 0, y: -18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: EASE_PREMIUM }}
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         useSolidNavbar
           ? 'bg-white/97 backdrop-blur-md border-b border-slate-200/90 shadow-[0_2px_16px_rgba(11,35,69,0.06)]'
           : 'bg-transparent border-b border-white/10'
@@ -315,6 +325,43 @@ export const Navbar: React.FC = () => {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
+            {isAuthenticated ? (
+              <motion.div
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Link
+                  to={dashboardHref}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold rounded-md transition-colors duration-200 ${
+                    useSolidNavbar
+                      ? 'bg-white border border-slate-300 text-[#0B2345] hover:border-[#087FC4] hover:text-[#087FC4]'
+                      : 'bg-white/[0.1] border border-white/25 text-white hover:bg-white/[0.18]'
+                  }`}
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>{dashboardLabel}</span>
+                </Link>
+              </motion.div>
+            ) : (
+              <motion.div
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Link
+                  to="/login"
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold rounded-md transition-colors duration-200 ${
+                    useSolidNavbar
+                      ? 'bg-white border border-slate-300 text-[#0B2345] hover:border-[#087FC4] hover:text-[#087FC4]'
+                      : 'bg-white/[0.1] border border-white/25 text-white hover:bg-white/[0.18]'
+                  }`}
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Login</span>
+                </Link>
+              </motion.div>
+            )}
             <motion.button
               type="button"
               whileHover={{ y: -1 }}
@@ -482,6 +529,17 @@ export const Navbar: React.FC = () => {
               </nav>
 
               <div className="space-y-3 pt-4 border-t border-slate-200">
+                <Link
+                  to={isAuthenticated ? dashboardHref : '/login'}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#EAF5FC] text-[#0B2345] text-[15px] font-semibold rounded-md border border-[#087FC4]/25"
+                >
+                  {isAuthenticated ? (
+                    <LayoutDashboard className="w-4.5 h-4.5 text-[#087FC4]" />
+                  ) : (
+                    <LogIn className="w-4.5 h-4.5 text-[#087FC4]" />
+                  )}
+                  <span>{isAuthenticated ? dashboardLabel : 'Login'}</span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => {
@@ -508,6 +566,6 @@ export const Navbar: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 };

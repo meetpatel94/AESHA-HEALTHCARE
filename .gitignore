@@ -9,6 +9,9 @@ dist-ssr
 build
 *.local
 
+# Smoke-test harness artifacts
+scripts/.smoke-bundle.mjs
+
 # Logs
 logs
 *.log
